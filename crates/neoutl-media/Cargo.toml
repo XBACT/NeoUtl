@@ -1,0 +1,11 @@
+[package]
+name = "neoutl-media"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+thiserror.workspace = true
+tracing.workspace = true
+parking_lot.workspace = true
+image.workspace = true
+bytemuck.workspace = true

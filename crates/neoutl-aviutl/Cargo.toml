@@ -1,0 +1,14 @@
+[package]
+name = "neoutl-aviutl"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+neoutl-plugin.workspace = true
+windows.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+parking_lot.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+bytemuck.workspace = true

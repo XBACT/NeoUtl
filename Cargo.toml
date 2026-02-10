@@ -1,0 +1,86 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/neoutl-app",
+    "crates/neoutl-core",
+    "crates/neoutl-plugin",
+    "crates/neoutl-ofx",
+    "crates/neoutl-ae",
+    "crates/neoutl-aviutl",
+    "crates/neoutl-media",
+    # bridge/aufbridge は別ターゲット (i686) のため workspace 外
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/user/neoutl"
+
+[workspace.dependencies]
+# GPU / Rendering
+wgpu = "24"
+bytemuck = { version = "1", features = ["derive"] }
+
+# GUI
+egui = "0.31"
+eframe = { version = "0.31", default-features = false, features = ["default_fonts", "wgpu"] }
+egui_dock = "0.16"
+egui_extras = { version = "0.31", features = ["image"] }
+
+# FFI / Plugin loading
+libloading = "0.8"
+
+# Windows APIs
+windows = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_System_Memory",
+    "Win32_System_Pipes",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Threading",
+    "Win32_Security",
+    "Win32_Storage_FileSystem",
+] }
+
+# Async / Concurrency
+tokio = { version = "1", features = ["full"] }
+crossbeam-channel = "0.5"
+parking_lot = "0.12"
+rayon = "1"
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Error handling
+thiserror = "2"
+anyhow = "1"
+
+# Image processing
+image = "0.25"
+
+# Font rendering
+ab_glyph = "0.2"
+
+# File dialogs
+rfd = "0.15"
+
+# Async helpers
+pollster = "0.4"
+
+# Internal crates
+neoutl-core = { path = "crates/neoutl-core" }
+neoutl-plugin = { path = "crates/neoutl-plugin" }
+neoutl-ofx = { path = "crates/neoutl-ofx" }
+neoutl-ae = { path = "crates/neoutl-ae" }
+neoutl-aviutl = { path = "crates/neoutl-aviutl" }
+neoutl-media = { path = "crates/neoutl-media" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

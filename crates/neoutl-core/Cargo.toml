@@ -1,0 +1,18 @@
+[package]
+name = "neoutl-core"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+neoutl-plugin.workspace = true
+neoutl-media.workspace = true
+wgpu.workspace = true
+bytemuck.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+parking_lot.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+rayon.workspace = true
+image.workspace = true
+ab_glyph.workspace = true

@@ -1,0 +1,30 @@
+[package]
+name = "neoutl-app"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "neoutl"
+path = "src/main.rs"
+
+[dependencies]
+neoutl-core.workspace = true
+neoutl-plugin.workspace = true
+neoutl-ofx.workspace = true
+neoutl-ae.workspace = true
+neoutl-aviutl.workspace = true
+neoutl-media.workspace = true
+eframe.workspace = true
+egui.workspace = true
+egui_dock.workspace = true
+egui_extras.workspace = true
+wgpu.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+parking_lot.workspace = true
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+image.workspace = true
+rfd.workspace = true
+pollster.workspace = true

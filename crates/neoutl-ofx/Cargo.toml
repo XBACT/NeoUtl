@@ -1,0 +1,11 @@
+[package]
+name = "neoutl-ofx"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+neoutl-plugin.workspace = true
+libloading.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+parking_lot.workspace = true
